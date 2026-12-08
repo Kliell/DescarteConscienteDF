@@ -1,0 +1,2 @@
+# API Descarte Consciente de Lixo Eletrônico
+API RESTful para gerenciar a disposição de pontos de descarte de lixo eletrônico no DF; além de suas disposições nas RA's e os horários de funcionamento de cada um. 

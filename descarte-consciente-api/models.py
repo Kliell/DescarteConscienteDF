@@ -41,21 +41,3 @@ class HorarioFuncionamento(Base):
 
     ponto = relationship("PontoDescarte", back_populates="horarios")
    
-   
-    # plataforma_id = Column(Integer, ForeignKey("plataformas.id"), nullable=False)
-
-    # plataforma = relationship("Plataforma", back_populates="jogos")
-    # avaliacoes = relationship(
-    #     "Avaliacao", back_populates="jogo", cascade="all, delete-orphan"
-    # )
-
-
-# class Avaliacao(Base):
-#     __tablename__ = "avaliacoes"
-
-#     id = Column(Integer, primary_key=True, index=True)
-#     nota = Column(Integer, nullable=False)
-#     comentario = Column(String(500), nullable=False)
-#     jogo_id = Column(Integer, ForeignKey("jogos.id"), nullable=False)
-
-    # jogo = relationship("Jogo", back_populates="avaliacoes")
