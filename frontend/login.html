@@ -32,14 +32,14 @@
         <div class="login-icone">♻</div>
 
         <h2>Área administrativa</h2>
-        <p>Entre com suas credenciais para acessar o sistema.</p>
+        <p>Entre com suas credenciais para gerenciar os pontos.</p>
 
         <form id="form-login">
 
             <div class="campo">
-                <label for="login-email">E-mail</label>
-                <input type="email" id="login-email" name="email"
-                    placeholder="Digite seu e-mail" required>
+                <label for="login-usuario">Usuário ou E-mail</label>
+                <input type="text" id="login-usuario" name="usuario"
+                    placeholder="Digite seu usuário" required>
             </div>
 
             <div class="campo">
@@ -48,7 +48,7 @@
                     placeholder="Digite sua senha" required>
             </div>
 
-            <div id="mensagem-login" class="mensagem-erro"></div>
+            <div id="msg-login" class="mensagem-erro" style="display: none;"></div>
 
             <button type="submit" class="botao-formulario">
                 Entrar
@@ -56,6 +56,7 @@
 
         </form>
 
+        <a href="cadastro.html" class="voltar">Não tem conta? Cadastre-se aqui</a>
         <a href="index.html" class="voltar">Voltar para o início</a>
     </section>
 
