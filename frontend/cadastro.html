@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Descarte Consciente DF</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <span>♻</span>
+        <div>
+            <h1>Descarte Consciente</h1>
+            <p>Distrito Federal</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="descartes.html">Descartes</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="login.html">Área administrativa</a>
+    </nav>
+</header>
+
+<main class="container pagina-login">
+
+    <section class="login-card">
+        <div class="login-icone">♻</div>
+
+        <h2>Criar conta</h2>
+        <p>Cadastre um usuário para administrar os pontos de coleta.</p>
+
+        <form id="form-cadastro">
+
+            <div class="campo">
+                <label for="cad-usuario">Usuário ou E-mail *</label>
+                <input type="text" id="cad-usuario" name="usuario"
+                    placeholder="Escolha um nome de usuário" required>
+            </div>
+
+            <div class="campo">
+                <label for="cad-senha">Senha *</label>
+                <input type="password" id="cad-senha" name="senha"
+                    placeholder="Crie uma senha" required>
+            </div>
+
+            <div class="campo">
+                <label for="cad-confirmar-senha">Confirmar senha *</label>
+                <input type="password" id="cad-confirmar-senha" name="confirmar_senha"
+                    placeholder="Repita a senha" required>
+            </div>
+
+            <div id="msg-cadastro" class="mensagem-erro" style="display: none;"></div>
+
+            <button type="submit" class="botao-formulario">
+                Cadastrar
+            </button>
+
+        </form>
+
+        <a href="login.html" class="voltar">Já tem conta? Fazer login</a>
+        <a href="index.html" class="voltar">Voltar para o início</a>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <h3>Descarte Consciente DF</h3>
+    <p>Projeto desenvolvido pela equipe SENAI-DF.</p>
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

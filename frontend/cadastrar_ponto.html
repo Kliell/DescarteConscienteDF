@@ -23,7 +23,7 @@
         <a href="cadastrar_ponto.html">Cadastrar ponto</a>
         <a href="descartes.html">Descartes</a>
         <a href="sobre.html">Sobre</a>
-        <a href="login.html">Área administrativa</a>
+        <a href="login.html" class="somente-visitante">Área administrativa</a>
         <button type="button" id="btn-logout" class="botao-secundario somente-logado" style="display: none;">Sair</button>
     </nav>
 </header>
@@ -32,7 +32,7 @@
 
     <section class="formulario-card">
         <span class="etiqueta">Cadastro de localização</span>
-        <h2>Cadastrar ponto de descarte</h2>
+        <h2 id="titulo-formulario">Cadastrar ponto de descarte</h2>
         <p>Preencha os dados para registrar um local de coleta.</p>
 
         <form id="form-ponto">
@@ -50,37 +50,16 @@
             </div>
 
             <div class="campo">
-                <label for="regiao">Região administrativa *</label>
-                <select id="regiao" name="regiao" required>
-                    <option value="">Selecione uma região</option>
-                    <option value="Brasília">Brasília</option>
-                    <option value="Ceilândia">Ceilândia</option>
-                    <option value="Taguatinga">Taguatinga</option>
-                    <option value="Samambaia">Samambaia</option>
-                    <option value="Gama">Gama</option>
-                    <option value="Guará">Guará</option>
-                    <option value="Águas Claras">Águas Claras</option>
-                    <option value="Planaltina">Planaltina</option>
-                    <option value="Outra região do DF">Outra região do DF</option>
+                <label for="regiao_id">Região administrativa *</label>
+                <select id="regiao_id" name="regiao_id" required>
+                    <option value="">Carregando regiões...</option>
                 </select>
             </div>
 
             <div class="campo">
-                <label>Materiais aceitos *</label>
-                <div class="lista-checkboxes">
-                    <label><input type="checkbox" name="tipos" value="Pilhas e baterias"> Pilhas e baterias</label>
-                    <label><input type="checkbox" name="tipos" value="Celulares"> Celulares</label>
-                    <label><input type="checkbox" name="tipos" value="Computadores"> Computadores</label>
-                    <label><input type="checkbox" name="tipos" value="Eletrônicos"> Eletrônicos</label>
-                    <label><input type="checkbox" name="tipos" value="Cabos e carregadores"> Cabos e carregadores</label>
-                    <label><input type="checkbox" name="tipos" value="Outros materiais"> Outros materiais</label>
-                </div>
-            </div>
-
-            <div class="campo">
-                <label for="horario">Horário de funcionamento</label>
-                <input type="text" id="horario" name="horario"
-                    placeholder="Ex: Segunda a sexta, 8h às 18h">
+                <label for="tipos_aceitos">Materiais aceitos *</label>
+                <input type="text" id="tipos_aceitos" name="tipos_aceitos"
+                    placeholder="Ex: Pilhas, baterias, celulares, computadores" required>
             </div>
 
             <div class="campo">
@@ -90,19 +69,12 @@
             </div>
 
             <div class="campo">
-                <label for="latitude">Latitude</label>
-                <input type="number" step="any" id="latitude"
-                    name="latitude" placeholder="Coordenada geográfica">
+                <label for="fonte">Fonte oficial *</label>
+                <input type="text" id="fonte" name="fonte"
+                    placeholder="Ex: SLU-DF, Green Eletron, Administração Regional" required>
             </div>
 
-            <div class="campo">
-                <label for="longitude">Longitude</label>
-                <input type="number" step="any" id="longitude"
-                    name="longitude" placeholder="Coordenada geográfica">
-            </div>
-
-            <div id="mensagem-erro" class="mensagem-erro"></div>
-            <div id="mensagem-sucesso" class="mensagem-sucesso"></div>
+            <div id="msg-feedback" class="mensagem-erro" style="display: none;"></div>
 
             <button type="submit" class="botao-formulario">
                 Salvar ponto
@@ -124,7 +96,7 @@
 <script src="js/config.js"></script>
 <script src="js/api.js"></script>
 <script src="js/auth.js"></script>
-<script src="js/cadastrar_ponto.js"></script>
+<script src="js/cadastrar_pontos.js"></script>
 
 </body>
 </html>
