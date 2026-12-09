@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarte Consciente DF</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <span>♻</span>
+        <div>
+            <h1>Descarte Consciente</h1>
+            <p>Distrito Federal</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="descartes.html">Descartes</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="login.html">Área administrativa</a>
+        <button type="button" id="btn-logout" class="botao-secundario somente-logado" style="display: none;">Sair</button>
+    </nav>
+</header>
+
+<section class="apresentacao">
+    <div>
+        <span class="etiqueta">Sustentabilidade começa com você</span>
+        <h2>Descarte corretamente.<br>Cuide do futuro.</h2>
+        <p>
+            Encontre pontos de coleta de lixo eletrônico
+            em diferentes regiões do Distrito Federal.
+        </p>
+        <a href="#pontos" class="botao-principal">Encontrar pontos</a>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="busca">
+        <h2>Encontre um ponto de descarte</h2>
+        <p>Pesquise por região administrativa ou material.</p>
+
+        <div class="filtros">
+            <select id="filtro-regiao">
+                <option value="">Todas as regiões</option>
+                <option value="Brasília">Brasília</option>
+                <option value="Ceilândia">Ceilândia</option>
+                <option value="Taguatinga">Taguatinga</option>
+                <option value="Samambaia">Samambaia</option>
+                <option value="Gama">Gama</option>
+                <option value="Guará">Guará</option>
+                <option value="Águas Claras">Águas Claras</option>
+                <option value="Planaltina">Planaltina</option>
+            </select>
+
+            <input
+                type="text"
+                id="filtro-tipo"
+                placeholder="Ex: pilhas, baterias, celulares..."
+            >
+
+            <button type="button" id="btn-filtrar">Buscar</button>
+        </div>
+    </section>
+
+    <section id="pontos" class="secao">
+        <div class="titulo-secao">
+            <div>
+                <h2>Pontos de coleta</h2>
+                <p>Locais disponíveis para descarte correto.</p>
+            </div>
+
+            <a href="cadastrar_ponto.html" class="botao-secundario">
+                + Cadastrar ponto
+            </a>
+        </div>
+
+        <div id="lista-pontos" class="lista-pontos">
+            <div class="mensagem-vazia">
+                <span>♻</span>
+                <h3>Nenhum ponto carregado</h3>
+                <p>Os pontos de coleta aparecerão aqui.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao">
+        <div class="titulo-secao">
+            <div>
+                <h2>Localização dos pontos</h2>
+                <p>Consulte os locais de coleta no mapa.</p>
+            </div>
+
+            <button type="button" id="btn-minha-localizacao" class="botao-secundario">
+                Usar minha localização
+            </button>
+        </div>
+
+        <div id="mapa" class="mapa"></div>
+    </section>
+
+    <section class="informativo">
+        <div>
+            <span class="etiqueta">Faça a sua parte</span>
+            <h2>Pequenas atitudes geram grandes mudanças.</h2>
+            <p>
+                O descarte correto dos resíduos eletrônicos
+                ajuda a preservar o meio ambiente e permite
+                o reaproveitamento de materiais.
+            </p>
+            <a href="sobre.html" class="botao-principal">
+                Conheça o projeto
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <h3>♻ Descarte Consciente DF</h3>
+    <p>Projeto desenvolvido pela equipe SENAI-DF.</p>
+    <p>Integrantes: Gustavo Santos, Kevin Campos, Nathã Braga e Nycole.</p>
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/listar_pontos.js"></script>
+<script src="js/geolocalizacao.js"></script>
+
+</body>
+</html>
