@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Ponto | Descarte Consciente DF</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <span>♻</span>
+        <div>
+            <h1>Descarte Consciente</h1>
+            <p>Distrito Federal</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="descartes.html">Descartes</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="login.html">Área administrativa</a>
+        <button type="button" id="btn-logout" class="botao-secundario somente-logado" style="display: none;">Sair</button>
+    </nav>
+</header>
+
+<main class="container pagina-formulario">
+
+    <section class="formulario-card">
+        <span class="etiqueta">Cadastro de localização</span>
+        <h2>Cadastrar ponto de descarte</h2>
+        <p>Preencha os dados para registrar um local de coleta.</p>
+
+        <form id="form-ponto">
+
+            <div class="campo">
+                <label for="nome">Nome do ponto *</label>
+                <input type="text" id="nome" name="nome"
+                    placeholder="Nome do estabelecimento" required>
+            </div>
+
+            <div class="campo">
+                <label for="endereco">Endereço *</label>
+                <input type="text" id="endereco" name="endereco"
+                    placeholder="Rua, número e complemento" required>
+            </div>
+
+            <div class="campo">
+                <label for="regiao">Região administrativa *</label>
+                <select id="regiao" name="regiao" required>
+                    <option value="">Selecione uma região</option>
+                    <option value="Brasília">Brasília</option>
+                    <option value="Ceilândia">Ceilândia</option>
+                    <option value="Taguatinga">Taguatinga</option>
+                    <option value="Samambaia">Samambaia</option>
+                    <option value="Gama">Gama</option>
+                    <option value="Guará">Guará</option>
+                    <option value="Águas Claras">Águas Claras</option>
+                    <option value="Planaltina">Planaltina</option>
+                    <option value="Outra região do DF">Outra região do DF</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Materiais aceitos *</label>
+                <div class="lista-checkboxes">
+                    <label><input type="checkbox" name="tipos" value="Pilhas e baterias"> Pilhas e baterias</label>
+                    <label><input type="checkbox" name="tipos" value="Celulares"> Celulares</label>
+                    <label><input type="checkbox" name="tipos" value="Computadores"> Computadores</label>
+                    <label><input type="checkbox" name="tipos" value="Eletrônicos"> Eletrônicos</label>
+                    <label><input type="checkbox" name="tipos" value="Cabos e carregadores"> Cabos e carregadores</label>
+                    <label><input type="checkbox" name="tipos" value="Outros materiais"> Outros materiais</label>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="horario">Horário de funcionamento</label>
+                <input type="text" id="horario" name="horario"
+                    placeholder="Ex: Segunda a sexta, 8h às 18h">
+            </div>
+
+            <div class="campo">
+                <label for="contato">Contato</label>
+                <input type="text" id="contato" name="contato"
+                    placeholder="Telefone ou e-mail">
+            </div>
+
+            <div class="campo">
+                <label for="latitude">Latitude</label>
+                <input type="number" step="any" id="latitude"
+                    name="latitude" placeholder="Coordenada geográfica">
+            </div>
+
+            <div class="campo">
+                <label for="longitude">Longitude</label>
+                <input type="number" step="any" id="longitude"
+                    name="longitude" placeholder="Coordenada geográfica">
+            </div>
+
+            <div id="mensagem-erro" class="mensagem-erro"></div>
+            <div id="mensagem-sucesso" class="mensagem-sucesso"></div>
+
+            <button type="submit" class="botao-formulario">
+                Salvar ponto
+            </button>
+
+            <a href="index.html" class="voltar">Voltar para o início</a>
+
+        </form>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <h3>♻ Descarte Consciente DF</h3>
+    <p>Projeto desenvolvido pela equipe SENAI-DF.</p>
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cadastrar_ponto.js"></script>
+
+</body>
+</html>
