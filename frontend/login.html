@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Descarte Consciente DF</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <span>♻</span>
+        <div>
+            <h1>Descarte Consciente</h1>
+            <p>Distrito Federal</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="descartes.html">Descartes</a>
+        <a href="sobre.html">Sobre</a>
+    </nav>
+</header>
+
+<main class="container pagina-login">
+
+    <section class="login-card">
+        <div class="login-icone">♻</div>
+
+        <h2>Área administrativa</h2>
+        <p>Entre com suas credenciais para acessar o sistema.</p>
+
+        <form id="form-login">
+
+            <div class="campo">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" name="email"
+                    placeholder="Digite seu e-mail" required>
+            </div>
+
+            <div class="campo">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" name="senha"
+                    placeholder="Digite sua senha" required>
+            </div>
+
+            <div id="mensagem-login" class="mensagem-erro"></div>
+
+            <button type="submit" class="botao-formulario">
+                Entrar
+            </button>
+
+        </form>
+
+        <a href="index.html" class="voltar">Voltar para o início</a>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <h3>Descarte Consciente DF</h3>
+    <p>Área restrita à administração do sistema.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

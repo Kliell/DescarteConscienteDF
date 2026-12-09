@@ -1,0 +1,550 @@
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f5;
+    color: #26352c;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+/* =================================
+   CABEÇALHO
+================================= */
+
+.cabecalho {
+    background: #087f5b;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+}
+
+.logo span {
+    font-size: 40px;
+}
+
+.logo h1 {
+    font-size: 21px;
+}
+
+.logo p {
+    font-size: 13px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #b7f7d0;
+}
+
+/* =================================
+   APRESENTAÇÃO
+================================= */
+
+.apresentacao {
+    background: linear-gradient(120deg, #075c43, #20a36b);
+    color: white;
+    padding: 90px 7%;
+}
+
+.apresentacao h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.apresentacao p {
+    max-width: 550px;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.etiqueta {
+    color: #087f5b;
+    background: #dff4e6;
+    padding: 7px 13px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.apresentacao .etiqueta {
+    background: #ffffff25;
+    color: white;
+}
+
+/* =================================
+   BOTÕES
+================================= */
+
+.botao-principal {
+    display: inline-block;
+    background: white;
+    color: #087f5b;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-principal:hover {
+    background: #dff4e6;
+}
+
+.botao-secundario {
+    display: inline-block;
+    background: #087f5b;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-secundario:hover,
+.botao-formulario:hover {
+    background: #056344;
+}
+
+/* =================================
+   CONTEÚDO
+================================= */
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.secao {
+    margin-top: 50px;
+}
+
+.secao h2 {
+    color: #087f5b;
+}
+
+.secao > p {
+    color: #68756c;
+}
+
+.busca {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.busca h2 {
+    color: #087f5b;
+    margin-bottom: 8px;
+}
+
+.busca p {
+    color: #68756c;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   FILTROS
+================================= */
+
+.filtros {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filtros input,
+.filtros select {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px;
+    border: 1px solid #d5dfd8;
+    border-radius: 7px;
+    background: white;
+}
+
+.filtros button {
+    background: #087f5b;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* =================================
+   LISTA DE PONTOS
+================================= */
+
+.titulo-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.titulo-secao p {
+    color: #68756c;
+}
+
+.lista-pontos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.lista-pontos > * {
+    min-width: 0;
+}
+
+.mensagem-vazia {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.mensagem-vazia span {
+    font-size: 40px;
+}
+
+.mensagem-vazia h3 {
+    color: #087f5b;
+}
+
+/* =================================
+   MAPA
+================================= */
+
+.mapa {
+    background: #e2eee6;
+    border: 2px solid #91bda0;
+    border-radius: 12px;
+    height: 400px;
+    width: 100%;
+    margin-top: 15px;
+    z-index: 1;
+}
+
+/* =================================
+   INFORMATIVO
+================================= */
+
+.informativo {
+    background: #dff4e6;
+    padding: 40px;
+    border-radius: 12px;
+    margin-top: 50px;
+}
+
+.informativo h2 {
+    color: #087f5b;
+    margin: 15px 0;
+}
+
+.informativo p {
+    margin-bottom: 20px;
+    max-width: 700px;
+}
+
+/* =================================
+   FORMULÁRIOS
+================================= */
+
+.formulario-card,
+.login-card {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000010;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.formulario-card h2,
+.login-card h2 {
+    color: #087f5b;
+    margin: 12px 0;
+}
+
+.formulario-card > p,
+.login-card > p {
+    color: #68756c;
+    margin-bottom: 25px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    font-weight: bold;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="password"],
+.campo input[type="number"],
+.campo input[type="date"],
+.campo select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dfd8;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #087f5b;
+    box-shadow: 0 0 0 2px #087f5b20;
+}
+
+.lista-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #d5dfd8;
+    border-radius: 7px;
+}
+
+.lista-checkboxes label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.botao-formulario {
+    width: 100%;
+    padding: 15px;
+    background: #087f5b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.voltar {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #087f5b;
+}
+
+.mensagem-erro {
+    color: #c0392b;
+    margin-bottom: 10px;
+}
+
+.mensagem-sucesso {
+    color: #087f5b;
+    margin-bottom: 10px;
+}
+
+/* =================================
+   PÁGINA SOBRE
+================================= */
+
+.sobre-intro {
+    background: #dff4e6;
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.sobre-intro h2 {
+    color: #087f5b;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.sobre-intro p {
+    max-width: 800px;
+    color: #526158;
+}
+
+.sobre-grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.sobre-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 5px solid #087f5b;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.sobre-card h2 {
+    color: #087f5b;
+    margin: 10px 0;
+}
+
+.icone-card {
+    font-size: 35px;
+}
+
+.referencias {
+    background: white;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.referencias h2 {
+    color: #087f5b;
+    margin-bottom: 15px;
+}
+
+.referencias ul {
+    padding-left: 22px;
+}
+
+.referencias a {
+    color: #087f5b;
+}
+
+/* =================================
+   LOGIN
+================================= */
+
+.pagina-login {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+}
+
+.login-icone {
+    font-size: 45px;
+    text-align: center;
+}
+
+/* =================================
+   TABELAS E DESCARTES
+================================= */
+
+.tabela-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela th,
+.tabela td {
+    padding: 15px;
+    border-bottom: 1px solid #e5ebe7;
+}
+
+.tabela th {
+    background: #087f5b;
+    color: white;
+}
+
+.grafico-card {
+    background: white;
+    padding: 30px;
+    margin-top: 35px;
+    border-radius: 12px;
+}
+
+.grafico-card h2 {
+    color: #087f5b;
+}
+
+#grafico-descartes {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #68756c;
+}
+
+/* =================================
+   RODAPÉ
+================================= */
+
+.rodape {
+    background: #123d2e;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
+}
+
+.rodape h3 {
+    margin-bottom: 10px;
+}
+
+.rodape p {
+    font-size: 13px;
+    margin: 5px 0;
+}

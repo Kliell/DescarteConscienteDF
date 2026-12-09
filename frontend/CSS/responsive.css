@@ -1,0 +1,115 @@
+
+/* TABLETS */
+@media screen and (max-width: 992px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .lista-pontos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .apresentacao h2 {
+        font-size: 36px;
+    }
+
+}
+
+/* CELULARES */
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .cabecalho {
+        padding: 20px 5%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .apresentacao {
+        padding: 55px 7%;
+    }
+
+    .apresentacao h2 {
+        font-size: 29px;
+    }
+
+    .apresentacao p {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .busca,
+    .formulario-card,
+    .login-card,
+    .sobre-card,
+    .informativo,
+    .sobre-intro,
+    .referencias {
+        padding: 20px;
+    }
+
+    .lista-pontos {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .filtros input,
+    .filtros select,
+    .filtros button {
+        width: 100%;
+    }
+
+    .titulo-secao {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mapa {
+        height: 280px;
+    }
+
+    .sobre-intro h2 {
+        font-size: 25px;
+    }
+
+    .tabela {
+        min-width: 550px;
+    }
+
+    .rodape {
+        padding: 25px 15px;
+    }
+
+}

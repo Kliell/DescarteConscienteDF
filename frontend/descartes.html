@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descartes | Descarte Consciente DF</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <span>♻</span>
+        <div>
+            <h1>Descarte Consciente</h1>
+            <p>Distrito Federal</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="descartes.html">Descartes</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="login.html">Área administrativa</a>
+        <button type="button" id="btn-logout" class="botao-secundario somente-logado" style="display: none;">Sair</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="sobre-intro">
+        <span class="etiqueta">Controle ambiental</span>
+        <h2>Registro de descartes</h2>
+        <p>
+            Acompanhe os registros e consulte o resumo
+            dos materiais descartados.
+        </p>
+    </section>
+
+    <section class="formulario-card">
+        <h2>Calculadora de descarte</h2>
+
+        <form id="form-descarte">
+
+            <div class="campo">
+                <label for="ponto-id">Ponto de coleta</label>
+                <select id="ponto-id" name="ponto_id" required>
+                    <option value="">Selecione o ponto de descarte</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="tipo-residuo">Tipo de material</label>
+                <select id="tipo-residuo" name="tipo" required>
+                    <option value="">Selecione</option>
+                    <option value="Pilhas e baterias">Pilhas e baterias</option>
+                    <option value="Celulares">Celulares</option>
+                    <option value="Computadores">Computadores</option>
+                    <option value="Eletrônicos">Eletrônicos</option>
+                    <option value="Cabos e carregadores">Cabos e carregadores</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="quantidade">Quantidade descartada</label>
+                <input type="number" id="quantidade"
+                    name="quantidade" min="1" placeholder="Ex: 5" required>
+            </div>
+
+            <div class="campo">
+                <label for="unidade">Unidade de medida</label>
+                <select id="unidade" name="unidade" required>
+                    <option value="">Selecione</option>
+                    <option value="unidades">Unidades</option>
+                    <option value="kg">Quilogramas (kg)</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="data-descarte">Data do descarte</label>
+                <input type="date" id="data-descarte"
+                    name="data" required>
+            </div>
+
+            <div id="mensagem-descarte" class="mensagem-erro"></div>
+
+            <button type="submit" class="botao-formulario">
+                Registrar descarte
+            </button>
+
+        </form>
+    </section>
+
+    <section class="secao">
+        <div class="titulo-secao">
+            <h2>Histórico de descartes</h2>
+            <button type="button" id="btn-exportar-pdf" class="botao-secundario">
+                Gerar PDF
+            </button>
+        </div>
+
+        <div class="tabela-container">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Quantidade</th>
+                        <th>Unidade</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-descartes">
+                    <tr>
+                        <td colspan="4">Nenhum registro carregado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="grafico-card">
+        <h2>Resumo dos descartes</h2>
+        <div id="grafico-descartes">
+            <p>O gráfico será exibido aqui.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <h3>Descarte Consciente DF</h3>
+    <p>Projeto desenvolvido pela equipe SENAI-DF.</p>
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/descartes.js"></script>
+<script src="js/pdf.js"></script>
+
+</body>
+</html>
