@@ -36,6 +36,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const msgStatus = document.getElementById("msg-status");
 
   const DIAS_SEMANA = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+  const COORDENADAS_REGIAO_DF = {
+    "Plano Piloto": { lat: -15.7942, lng: -47.8825 },
+    "Gama": { lat: -16.0175, lng: -48.0598 },
+    "Planaltina": { lat: -15.6172, lng: -47.6548 },
+    "Ceilândia": { lat: -15.8178, lng: -48.1069 },
+    "Guará": { lat: -15.8264, lng: -47.9821 },
+    "Águas Claras": { lat: -15.8361, lng: -48.0265 },
+    "Taguatinga": { lat: -15.8333, lng: -48.0564 },
+    "Sobradinho": { lat: -15.6536, lng: -47.7897 },
+  };
   let mapaRegioes = {
     1: "Plano Piloto",
     2: "Gama",
@@ -117,8 +127,36 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } catch {
     }
+
+    if (COORDENADAS_REGIAO_DF[nomeRegiao]) {
+      return { ...COORDENADAS_REGIAO_DF[nomeRegiao], aproximada: true };
+    }
+
     return null;
   }
+
+  // async function resolverCoordenadas(ponto, nomeRegiao) {
+  //   if (typeof ponto.latitude === "number" && typeof ponto.longitude === "number") {
+  //     return { lat: ponto.latitude, lng: ponto.longitude };
+  //   }
+
+  //   const cacheKey = `geo_ponto_${ponto.id}`;
+  //   const salvo = sessionStorage.getItem(cacheKey);
+  //   if (salvo) return JSON.parse(salvo);
+
+  //   try {
+  //     const query = encodeURIComponent(`${ponto.endereco || ponto.nome}, ${nomeRegiao}, Brasília, DF`);
+  //     const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${query}`);
+  //     const dados = await res.json();
+  //     if (dados && dados[0]) {
+  //       const coords = { lat: parseFloat(dados[0].lat), lng: parseFloat(dados[0].lon) };
+  //       sessionStorage.setItem(cacheKey, JSON.stringify(coords));
+  //       return coords;
+  //     }
+  //   } catch {
+  //   }
+  //   return null;
+  // }
 
   async function atualizarMarcadoresMapa(lista) {
     if (!mapaLeaflet || !camadaMarcadores) return;
