@@ -1,5 +1,5 @@
 const CONFIG = {
-  API_BASE_URL: "https://descarteconscientedf-1.onrender.com/",
+  API_BASE_URL: "https://descarteconscientedf.onrender.com",
   STORAGE_TOKEN_KEY: "descarte_df_auth",
   CIDADE_PADRAO: "Brasília, DF",
   MAPA_CENTRO_DF: [-15.793889, -47.882778],
