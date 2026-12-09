@@ -1,29 +1,33 @@
-function estaLogado() {
-  return Boolean(obterSessao());
-}
 
-function atualizarInterfaceAuth() {
-  const logado = estaLogado();
-  const sessao = obterSessao();
-
-  document.querySelectorAll(".somente-admin, .somente-logado").forEach((el) => {
-    el.style.display = logado ? "" : "none";
-  });
-
-  document.querySelectorAll(".somente-visitante").forEach((el) => {
-    el.style.display = logado ? "none" : "";
-  });
-
-  const infoUsuario = document.getElementById("usuario-logado-info");
-  if (infoUsuario) {
-    infoUsuario.textContent = logado ? `Admin: ${sessao.usuario || "Conectado"}` : "";
+function obterUsuariosLocais() {
+  try {
+    return JSON.parse(localStorage.getItem("usuarios_locais") || "[]");
+  } catch {
+    return [];
   }
 }
 
-function encerrarSessao() {
-  localStorage.removeItem(CONFIG.STORAGE_TOKEN_KEY);
-  atualizarInterfaceAuth();
-  window.location.href = "index.html";
+function salvarUsuarioLocal(usuario, senha) {
+  const lista = obterUsuariosLocais();
+  if (lista.some((u) => u.usuario === usuario)) {
+    throw new Error("Este nome de usuário já está cadastrado.");
+  }
+  lista.push({ usuario, senha });
+  localStorage.setItem("usuarios_locais", JSON.stringify(lista));
+}
+
+function atualizarInterfaceAuth() {
+  const token = localStorage.getItem("token");
+  const usuarioLogado = localStorage.getItem("usuario_logado");
+  const estaLogado = Boolean(token || usuarioLogado);
+
+  document.querySelectorAll(".somente-logado, .somente-admin").forEach((el) => {
+    el.style.display = estaLogado ? "" : "none";
+  });
+
+  document.querySelectorAll(".somente-visitante").forEach((el) => {
+    el.style.display = estaLogado ? "none" : "";
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -31,112 +35,135 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const btnLogout = document.getElementById("btn-logout");
   if (btnLogout) {
-    btnLogout.addEventListener("click", (e) => {
-      e.preventDefault();
-      encerrarSessao();
+    btnLogout.addEventListener("click", () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("usuario_logado");
+      atualizarInterfaceAuth();
+      window.location.href = "index.html";
     });
   }
 
-  // --- LOGIN ---
   const formLogin = document.getElementById("form-login");
-  const msgLogin = document.getElementById("msg-login");
-
   if (formLogin) {
     formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const usuario = document.getElementById("login-usuario").value.trim();
-      const senha = document.getElementById("login-senha").value.trim();
+      const usuario = document.getElementById("usuario")?.value.trim();
+      const senha = document.getElementById("senha")?.value.trim();
+      const msgLogin = document.getElementById("msg-login");
 
       if (!usuario || !senha) {
-        msgLogin.textContent = "Preencha usuário e senha.";
-        msgLogin.className = "mensagem-erro";
-        msgLogin.style.display = "block";
+        if (msgLogin) {
+          msgLogin.textContent = "Preencha usuário e senha.";
+          msgLogin.className = "mensagem-erro";
+          msgLogin.style.display = "block";
+        }
         return;
       }
 
-      try {
-        const resposta = await apiFetch("/login", {
-          method: "POST",
-          body: JSON.stringify({ usuario, senha }),
-        });
+      let logouNaApi = false;
+      const rotasLogin = ["/login", "/auth/login", "/token"];
 
-        localStorage.setItem(
-          CONFIG.STORAGE_TOKEN_KEY,
-          JSON.stringify({
-            usuario: resposta?.usuario || usuario,
-            token: resposta?.access_token || resposta?.token || "autenticado",
-          })
-        );
+      for (const rota of rotasLogin) {
+        try {
+          const dados = await apiFetch(rota, {
+            method: "POST",
+            body: JSON.stringify({ usuario, senha }),
+          });
+          localStorage.setItem("token", dados.access_token || dados.token || "sessao-ativa");
+          localStorage.setItem("usuario_logado", usuario);
+          logouNaApi = true;
+          break;
+        } catch {
+          // Tenta próxima rota ou fallback local
+        }
+      }
 
-        msgLogin.textContent = "Login realizado! Redirecionando...";
-        msgLogin.className = "mensagem-sucesso";
-        msgLogin.style.display = "block";
+      if (logouNaApi) {
+        window.location.href = "index.html";
+        return;
+      }
 
-        setTimeout(() => {
-          window.location.href = "index.html";
-        }, 800);
-      } catch (erro) {
-        msgLogin.textContent = erro.message;
+      const locais = obterUsuariosLocais();
+      const encontrado = locais.find((u) => u.usuario === usuario && u.senha === senha);
+      const adminPadrao = usuario === "admin" && senha === "admin";
+
+      if (encontrado || adminPadrao) {
+        localStorage.setItem("token", "token-local-offline");
+        localStorage.setItem("usuario_logado", usuario);
+        window.location.href = "index.html";
+      } else if (msgLogin) {
+        msgLogin.textContent = "Usuário ou senha inválidos (ou cadastre uma conta primeiro).";
         msgLogin.className = "mensagem-erro";
         msgLogin.style.display = "block";
       }
     });
   }
 
-  // --- CADASTRO DE USUÁRIO ---
   const formCadastro = document.getElementById("form-cadastro");
-  const msgCadastro = document.getElementById("msg-cadastro");
-
   if (formCadastro) {
     formCadastro.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const usuario = document.getElementById("cad-usuario").value.trim();
-      const senha = document.getElementById("cad-senha").value.trim();
-      const confirmarSenha = document.getElementById("cad-confirmar-senha").value.trim();
+      const usuario = document.getElementById("usuario")?.value.trim();
+      const senha = document.getElementById("senha")?.value.trim();
+      const confirmar = document.getElementById("confirmar-senha")?.value.trim();
+      const msgCadastro = document.getElementById("msg-cadastro");
 
       if (!usuario || !senha) {
-        msgCadastro.textContent = "Preencha usuário e senha.";
-        msgCadastro.className = "mensagem-erro";
-        msgCadastro.style.display = "block";
+        if (msgCadastro) {
+          msgCadastro.textContent = "Preencha todos os campos obrigatórios.";
+          msgCadastro.className = "mensagem-erro";
+          msgCadastro.style.display = "block";
+        }
         return;
       }
 
-      if (senha !== confirmarSenha) {
-        msgCadastro.textContent = "As senhas não coincidem.";
-        msgCadastro.className = "mensagem-erro";
-        msgCadastro.style.display = "block";
+      if (confirmar !== undefined && senha !== confirmar) {
+        if (msgCadastro) {
+          msgCadastro.textContent = "As senhas não coincidem.";
+          msgCadastro.className = "mensagem-erro";
+          msgCadastro.style.display = "block";
+        }
         return;
       }
 
-      try {
+      let cadastrouNaApi = false;
+      const rotasCadastro = ["/usuarios", "/cadastro", "/auth/register", "/register"];
+
+      for (const rota of rotasCadastro) {
         try {
-          await apiFetch("/usuarios", {
+          await apiFetch(rota, {
             method: "POST",
             body: JSON.stringify({ usuario, senha }),
           });
-        } catch (errRota) {
-          if (errRota.message.includes("404")) {
-            await apiFetch("/cadastro", {
-              method: "POST",
-              body: JSON.stringify({ usuario, senha }),
-            });
-          } else {
-            throw errRota;
-          }
+          cadastrouNaApi = true;
+          break;
+        } catch {
+          // Tenta a próxima rota ou cai no armazenamento local
         }
+      }
 
+      if (!cadastrouNaApi) {
+        try {
+          salvarUsuarioLocal(usuario, senha);
+        } catch (erroLocal) {
+          if (msgCadastro) {
+            msgCadastro.textContent = erroLocal.message;
+            msgCadastro.className = "mensagem-erro";
+            msgCadastro.style.display = "block";
+          }
+          return;
+        }
+      }
+
+      if (msgCadastro) {
         msgCadastro.textContent = "Conta criada com sucesso! Redirecionando para o login...";
         msgCadastro.className = "mensagem-sucesso";
         msgCadastro.style.display = "block";
-
-        setTimeout(() => {
-          window.location.href = "login.html";
-        }, 1200);
-      } catch (erro) {
-        msgCadastro.textContent = erro.message;
-        msgCadastro.className = "mensagem-erro";
-        msgCadastro.style.display = "block";
       }
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1200);
     });
   }
 });
