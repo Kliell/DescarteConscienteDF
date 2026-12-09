@@ -1,4 +1,4 @@
-
+// frontend/js/auth.js
 function obterUsuariosLocais() {
   try {
     return JSON.parse(localStorage.getItem("usuarios_locais") || "[]");
@@ -43,13 +43,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const formLogin = document.getElementById("form-login");
+  // --- LOGIN ---
+  const formLogin = document.getElementById("form-login") || document.querySelector("form[action*='login']");
   if (formLogin) {
     formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const usuario = document.getElementById("usuario")?.value.trim();
-      const senha = document.getElementById("senha")?.value.trim();
-      const msgLogin = document.getElementById("msg-login");
+
+      const inputUsuario = formLogin.querySelector("#usuario, #login-usuario, input[name='usuario'], input[type='text'], input[type='email']");
+      const inputSenha = formLogin.querySelector("#senha, #login-senha, input[name='senha'], input[type='password']");
+      const usuario = inputUsuario?.value.trim();
+      const senha = inputSenha?.value.trim();
+      const msgLogin = document.getElementById("msg-login") || formLogin.querySelector(".mensagem-erro, .alerta");
 
       if (!usuario || !senha) {
         if (msgLogin) {
@@ -99,14 +103,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const formCadastro = document.getElementById("form-cadastro");
+  // --- CADASTRO ---
+  const formCadastro = document.getElementById("form-cadastro") || (window.location.pathname.includes("cadastro") ? document.querySelector("form") : null);
   if (formCadastro) {
     formCadastro.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const usuario = document.getElementById("usuario")?.value.trim();
-      const senha = document.getElementById("senha")?.value.trim();
-      const confirmar = document.getElementById("confirmar-senha")?.value.trim();
-      const msgCadastro = document.getElementById("msg-cadastro");
+
+      const inputUsuario = formCadastro.querySelector("#usuario, #cadastro-usuario, #email, input[name='usuario'], input[type='text'], input[type='email']");
+      const senhasInputs = formCadastro.querySelectorAll("input[type='password']");
+      const inputSenha = formCadastro.querySelector("#senha, #cadastro-senha, input[name='senha']") || senhasInputs[0];
+      const inputConfirmar = formCadastro.querySelector("#confirmar-senha, #confirma-senha, input[name='confirmar_senha']") || senhasInputs[1];
+
+      const usuario = inputUsuario?.value.trim();
+      const senha = inputSenha?.value.trim();
+      const confirmar = inputConfirmar?.value.trim();
+      const msgCadastro = document.getElementById("msg-cadastro") || formCadastro.querySelector(".mensagem-erro, .alerta");
 
       if (!usuario || !senha) {
         if (msgCadastro) {
@@ -117,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      if (confirmar !== undefined && senha !== confirmar) {
+      if (inputConfirmar && senha !== confirmar) {
         if (msgCadastro) {
           msgCadastro.textContent = "As senhas não coincidem.";
           msgCadastro.className = "mensagem-erro";
