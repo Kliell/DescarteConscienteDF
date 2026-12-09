@@ -87,10 +87,20 @@ document.addEventListener("DOMContentLoaded", () => {
       nome,
       endereco,
       regiao_id,
-      tipo_residuo: tipos,
+      tipos_aceitos: tipos,
       contato: contato || null,
-      fonte: fonte || null,
+      fonte,
     };
+
+
+    // const payload = {
+    //   nome,
+    //   endereco,
+    //   regiao_id,
+    //   tipo_residuo: tipos,
+    //   contato: contato || null,
+    //   fonte: fonte || null,
+    // };
 
     try {
       if (pontoId) {
