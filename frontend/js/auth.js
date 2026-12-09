@@ -6,7 +6,7 @@ function atualizarInterfaceAuth() {
   const logado = estaLogado();
   const sessao = obterSessao();
 
-  document.querySelectorAll(".somente-admin").forEach((el) => {
+  document.querySelectorAll(".somente-admin, .somente-logado").forEach((el) => {
     el.style.display = logado ? "" : "none";
   });
 
@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // --- LOGIN ---
   const formLogin = document.getElementById("form-login");
   const msgLogin = document.getElementById("msg-login");
 
@@ -48,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!usuario || !senha) {
         msgLogin.textContent = "Preencha usuário e senha.";
-        msgLogin.className = "alerta alerta-erro";
+        msgLogin.className = "mensagem-erro";
         msgLogin.style.display = "block";
         return;
       }
@@ -68,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         msgLogin.textContent = "Login realizado! Redirecionando...";
-        msgLogin.className = "alerta alerta-sucesso";
+        msgLogin.className = "mensagem-sucesso";
         msgLogin.style.display = "block";
 
         setTimeout(() => {
@@ -76,8 +77,65 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 800);
       } catch (erro) {
         msgLogin.textContent = erro.message;
-        msgLogin.className = "alerta alerta-erro";
+        msgLogin.className = "mensagem-erro";
         msgLogin.style.display = "block";
+      }
+    });
+  }
+
+  // --- CADASTRO DE USUÁRIO ---
+  const formCadastro = document.getElementById("form-cadastro");
+  const msgCadastro = document.getElementById("msg-cadastro");
+
+  if (formCadastro) {
+    formCadastro.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const usuario = document.getElementById("cad-usuario").value.trim();
+      const senha = document.getElementById("cad-senha").value.trim();
+      const confirmarSenha = document.getElementById("cad-confirmar-senha").value.trim();
+
+      if (!usuario || !senha) {
+        msgCadastro.textContent = "Preencha usuário e senha.";
+        msgCadastro.className = "mensagem-erro";
+        msgCadastro.style.display = "block";
+        return;
+      }
+
+      if (senha !== confirmarSenha) {
+        msgCadastro.textContent = "As senhas não coincidem.";
+        msgCadastro.className = "mensagem-erro";
+        msgCadastro.style.display = "block";
+        return;
+      }
+
+      try {
+        try {
+          await apiFetch("/usuarios", {
+            method: "POST",
+            body: JSON.stringify({ usuario, senha }),
+          });
+        } catch (errRota) {
+          if (errRota.message.includes("404")) {
+            await apiFetch("/cadastro", {
+              method: "POST",
+              body: JSON.stringify({ usuario, senha }),
+            });
+          } else {
+            throw errRota;
+          }
+        }
+
+        msgCadastro.textContent = "Conta criada com sucesso! Redirecionando para o login...";
+        msgCadastro.className = "mensagem-sucesso";
+        msgCadastro.style.display = "block";
+
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1200);
+      } catch (erro) {
+        msgCadastro.textContent = erro.message;
+        msgCadastro.className = "mensagem-erro";
+        msgCadastro.style.display = "block";
       }
     });
   }
