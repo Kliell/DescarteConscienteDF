@@ -11,6 +11,7 @@ from schemas import (
     PontoDescarteResponse,
     PontoDescarteUpdate,
 )
+from seguranca import proteger_escrita
 
 router = APIRouter()
 
@@ -62,6 +63,7 @@ def buscar_ponto(ponto_id: int, db: Session = Depends(get_db)):
     response_model=PontoDescarteResponse,
     status_code=status.HTTP_201_CREATED,
     tags=["Pontos De Descarte"],
+    dependencies=[Depends(proteger_escrita)],
 )
 def criar_ponto(dados: PontoDescarteCreate, db: Session = Depends(get_db)):
     if not db.query(Regiao).filter(Regiao.id == dados.regiao_id).first():
@@ -100,6 +102,7 @@ def criar_ponto(dados: PontoDescarteCreate, db: Session = Depends(get_db)):
     "/pontos/{ponto_id}",
     response_model=PontoDescarteResponse,
     tags=["Pontos De Descarte"],
+    dependencies=[Depends(proteger_escrita)],
 )
 def editar_ponto(
     ponto_id: int, dados: PontoDescarteUpdate, db: Session = Depends(get_db)
@@ -166,6 +169,7 @@ def editar_ponto(
     "/pontos/{ponto_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["Pontos De Descarte"],
+    dependencies=[Depends(proteger_escrita)],
 )
 def excluir_ponto(ponto_id: int, db: Session = Depends(get_db)):
     ponto = db.query(PontoDescarte).filter(PontoDescarte.id == ponto_id).first()

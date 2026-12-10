@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (logouNaApi) {
-        window.location.href = "usuário.html";
+        window.location.href = "usuario.html";
         return;
       }
 

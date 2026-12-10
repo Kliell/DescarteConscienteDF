@@ -10,6 +10,7 @@ from schemas import (
     HorarioFuncionamentoResponse,
     HorarioFuncionamentoUpdate,
 )
+from seguranca import proteger_escrita
 
 router = APIRouter()
 
@@ -92,6 +93,7 @@ def buscar_horario(horario_id: int, db: Session = Depends(get_db)):
     response_model=HorarioFuncionamentoResponse,
     status_code=status.HTTP_201_CREATED,
     tags=["Horários De Funcionamento"],
+    dependencies=[Depends(proteger_escrita)],
 )
 def criar_horario(dados: HorarioFuncionamentoCreate, db: Session = Depends(get_db)):
     ponto = db.query(PontoDescarte).filter(PontoDescarte.id == dados.ponto_id).first()
@@ -119,6 +121,7 @@ def criar_horario(dados: HorarioFuncionamentoCreate, db: Session = Depends(get_d
     "/horarios/{horario_id}",
     response_model=HorarioFuncionamentoResponse,
     tags=["Horários De Funcionamento"],
+    dependencies=[Depends(proteger_escrita)],
 )
 def editar_horario(
     horario_id: int,
@@ -174,6 +177,7 @@ def editar_horario(
     "/horarios/{horario_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["Horários De Funcionamento"],
+    dependencies=[Depends(proteger_escrita)],
 )
 def excluir_horario(horario_id: int, db: Session = Depends(get_db)):
     horario = (
