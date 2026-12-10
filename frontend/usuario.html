@@ -33,6 +33,113 @@
         <h2>Painel do usuário</h2>
         <p id="info-usuario">Carregando sessão...</p>
 
+        <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #e5e7eb;">
+
+        <div id="configuracoes">
+            <h3>Configurações da conta</h3>
+            <p style="margin-top: 0.4rem; color: #4b5563;">
+                Sessão ativa no navegador com token salvo localmente.
+            </p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="button" id="btn-limpar-cache-local" class="botao-secundario">
+                    Limpar dados locais
+                </button>
+            </div>
+        </div>
+
+        <div class="card-acoes" style="margin-top: 1.2rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="cadastrar_ponto.html" class="botao-formulario">Cadastrar ponto de descarte</a>
+            <a href="index.html" class="botao-secundario">Ver pontos no mapa</a>
+        </div>
+    </section>
+</main>
+
+<footer class="rodape">
+    <h3>♻ Descarte Consciente DF</h3>
+    <p>Projeto desenvolvido pela equipe SENAI-DF.</p>
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const usuario = typeof obterUsuarioAtual === "function"
+    ? obterUsuarioAtual()
+    : localStorage.getItem("usuario_logado");
+  const token = localStorage.getItem("token");
+
+  if (!token && !usuario) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const elInfo = document.getElementById("info-usuario");
+  if (elInfo) {
+    elInfo.innerHTML = `Logado como: <strong>${usuario || "Usuário autenticado"}</strong>`;
+  }
+
+  const btnLimpar = document.getElementById("btn-limpar-cache-local");
+  if (btnLimpar) {
+    btnLimpar.addEventListener("click", () => {
+      localStorage.removeItem("usuarios_locais");
+      alert("Dados locais removidos.");
+    });
+  }
+});
+</script>
+
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Usuário | Descarte Consciente DF</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <span>♻</span>
+        <div>
+            <h1>Descarte Consciente</h1>
+            <p>Distrito Federal</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar_ponto.html" class="somente-logado">Cadastrar ponto</a>
+        <a href="descartes.html">Descartes</a>
+        <a href="sobre.html">Sobre</a>
+        <button type="button" id="btn-logout" class="botao-secundario somente-logado">Sair</button>
+    </nav>
+</header>
+
+<main class="container pagina-formulario">
+    <section class="formulario-card">
+        <span class="etiqueta">Sessão autenticada</span>
+        <h2>Painel do usuário</h2>
+        <p id="info-usuario">Carregando sessão...</p>
+        <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #e5e7eb;">
+
+        <div id="configuracoes">
+        <h3>Configurações da conta</h3>
+        <p style="margin-top: 0.4rem; color: #4b5563;">
+        Sessão ativa no navegador com token salvo localmente.
+    </p>
+    <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" id="btn-limpar-cache-local" class="botao-secundario">
+            Limpar dados locais
+        </button>
+    </div>
+</div>
         <div class="card-acoes" style="margin-top: 1.2rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
             <a href="cadastrar_ponto.html" class="botao-formulario">Cadastrar ponto de descarte</a>
             <a href="index.html" class="botao-secundario">Ver pontos no mapa</a>
@@ -69,4 +176,4 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 </body>
-</html>
+</html> -->

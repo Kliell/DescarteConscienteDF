@@ -42,6 +42,9 @@ async function apiFetch(endpoint, options = {}) {
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
+    if (response.status === 401) {
+      alert("Acesso negado: faça login para realizar esta ação.");
+    }
     const detalhe =
       typeof data?.detail === "string"
         ? data.detail
