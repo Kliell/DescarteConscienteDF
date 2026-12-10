@@ -135,29 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return null;
   }
 
-  // async function resolverCoordenadas(ponto, nomeRegiao) {
-  //   if (typeof ponto.latitude === "number" && typeof ponto.longitude === "number") {
-  //     return { lat: ponto.latitude, lng: ponto.longitude };
-  //   }
-
-  //   const cacheKey = `geo_ponto_${ponto.id}`;
-  //   const salvo = sessionStorage.getItem(cacheKey);
-  //   if (salvo) return JSON.parse(salvo);
-
-  //   try {
-  //     const query = encodeURIComponent(`${ponto.endereco || ponto.nome}, ${nomeRegiao}, Brasília, DF`);
-  //     const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${query}`);
-  //     const dados = await res.json();
-  //     if (dados && dados[0]) {
-  //       const coords = { lat: parseFloat(dados[0].lat), lng: parseFloat(dados[0].lon) };
-  //       sessionStorage.setItem(cacheKey, JSON.stringify(coords));
-  //       return coords;
-  //     }
-  //   } catch {
-  //   }
-  //   return null;
-  // }
-
   async function atualizarMarcadoresMapa(lista) {
     if (!mapaLeaflet || !camadaMarcadores) return;
     camadaMarcadores.clearLayers();
