@@ -30,6 +30,22 @@ function atualizarInterfaceAuth() {
   });
 }
 
+function obterUsuarioAtual() {
+  const direto = localStorage.getItem("usuario_logado");
+  if (direto) return direto;
+
+  const token = localStorage.getItem("token");
+  if (!token || !token.includes(".")) return null;
+
+  try {
+    const payloadBase64 = token.split(".")[1];
+    const json = JSON.parse(atob(payloadBase64.replace(/-/g, "+").replace(/_/g, "/")));
+    return json.sub || null;
+  } catch {
+    return null;
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   atualizarInterfaceAuth();
 
@@ -83,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (logouNaApi) {
-        window.location.href = "index.html";
+        window.location.href = "usuário.html";
         return;
       }
 

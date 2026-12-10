@@ -1,10 +1,20 @@
 function obterSessao() {
   try {
     const raw = localStorage.getItem(CONFIG.STORAGE_TOKEN_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed?.token) return parsed;
+    }
   } catch {
-    return null;
+    // ignora JSON inválido
   }
+
+  const tokenDireto = localStorage.getItem("token");
+  const usuarioDireto = localStorage.getItem("usuario_logado");
+  if (tokenDireto) {
+    return { token: tokenDireto, usuario: usuarioDireto };
+  }
+  return null;
 }
 
 async function apiFetch(endpoint, options = {}) {
