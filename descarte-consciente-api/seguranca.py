@@ -24,7 +24,7 @@ ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 TOKEN_HORAS = int(os.getenv("TOKEN_HORAS", "8"))
 # false = qualquer um escreve (modo atual do front). true = só quem fez login.
-AUTH_OBRIGATORIA = os.getenv("AUTH_OBRIGATORIA", "false").strip().lower() == "true"
+AUTH_OBRIGATORIA = os.getenv("AUTH_OBRIGATORIA", "true").strip().lower() == "true"
 
 _bearer = HTTPBearer(auto_error=False)
 
