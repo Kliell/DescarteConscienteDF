@@ -1,4 +1,4 @@
-# Loja de Games API
+# Descarte Consciente API
 
 API REST (FastAPI + SQLAlchemy) para gerenciar o catálogo de pontos de descarte, as RA's (Riacho Fundo, Taguatinga...) e os horarios de funcionamento de cada ponto.
 
