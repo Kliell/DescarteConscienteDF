@@ -247,44 +247,89 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      let logouNaApi = false;
-      const rotasLogin = ["/login", "/auth/login", "/token"];
+      try {
+        const dados = await apiFetch("/login", {
+          method: "POST",
+          body: JSON.stringify({ usuario, senha }),
+        });
 
-      for (const rota of rotasLogin) {
-        try {
-          const dados = await apiFetch(rota, {
-            method: "POST",
-            body: JSON.stringify({ usuario, senha }),
-          });
-          localStorage.setItem("token", dados.access_token || dados.token || "sessao-ativa");
-          localStorage.setItem("usuario_logado", usuario);
-          logouNaApi = true;
-          break;
-        } catch {
-          // Tenta próxima rota ou fallback local
+        const tokenRecebido = dados.access_token || dados.token;
+        if (!tokenRecebido) {
+          throw new Error("Token não retornado pela API.");
         }
-      }
 
-      if (logouNaApi) {
-        window.location.href = "usuario.html";
-        return;
-      }
-
-      const locais = obterUsuariosLocais();
-      const encontrado = locais.find((u) => u.usuario === usuario && u.senha === senha);
-      const adminPadrao = usuario === "admin" && senha === "admin";
-
-      if (encontrado || adminPadrao) {
-        localStorage.setItem("token", "token-local-offline");
+        localStorage.setItem("token", tokenRecebido);
         localStorage.setItem("usuario_logado", usuario);
         window.location.href = "usuario.html";
-      } else if (msgLogin) {
-        msgLogin.textContent = "Usuário ou senha inválidos (ou cadastre uma conta primeiro).";
-        msgLogin.className = "mensagem-erro";
-        msgLogin.style.display = "block";
+      } catch (erro) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("usuario_logado");
+        if (msgLogin) {
+          msgLogin.textContent = erro.message || "Falha ao autenticar na API.";
+          msgLogin.className = "mensagem-erro";
+          msgLogin.style.display = "block";
+        }
       }
     });
   }
+  // const formLogin = document.getElementById("form-login") || document.querySelector("form[action*='login']");
+  // if (formLogin) {
+  //   formLogin.addEventListener("submit", async (e) => {
+  //     e.preventDefault();
+
+  //     const inputUsuario = formLogin.querySelector("#usuario, #login-usuario, input[name='usuario'], input[type='text'], input[type='email']");
+  //     const inputSenha = formLogin.querySelector("#senha, #login-senha, input[name='senha'], input[type='password']");
+  //     const usuario = inputUsuario?.value.trim();
+  //     const senha = inputSenha?.value.trim();
+  //     const msgLogin = document.getElementById("msg-login") || formLogin.querySelector(".mensagem-erro, .alerta");
+
+  //     if (!usuario || !senha) {
+  //       if (msgLogin) {
+  //         msgLogin.textContent = "Preencha usuário e senha.";
+  //         msgLogin.className = "mensagem-erro";
+  //         msgLogin.style.display = "block";
+  //       }
+  //       return;
+  //     }
+
+  //     let logouNaApi = false;
+  //     const rotasLogin = ["/login", "/auth/login", "/token"];
+
+  //     for (const rota of rotasLogin) {
+  //       try {
+  //         const dados = await apiFetch(rota, {
+  //           method: "POST",
+  //           body: JSON.stringify({ usuario, senha }),
+  //         });
+  //         localStorage.setItem("token", dados.access_token || dados.token || "sessao-ativa");
+  //         localStorage.setItem("usuario_logado", usuario);
+  //         logouNaApi = true;
+  //         break;
+  //       } catch {
+  //         // Tenta próxima rota ou fallback local
+  //       }
+  //     }
+
+  //     if (logouNaApi) {
+  //       window.location.href = "usuario.html";
+  //       return;
+  //     }
+
+  //     const locais = obterUsuariosLocais();
+  //     const encontrado = locais.find((u) => u.usuario === usuario && u.senha === senha);
+  //     const adminPadrao = usuario === "admin" && senha === "admin";
+
+  //     if (encontrado || adminPadrao) {
+  //       localStorage.setItem("token", "token-local-offline");
+  //       localStorage.setItem("usuario_logado", usuario);
+  //       window.location.href = "usuario.html";
+  //     } else if (msgLogin) {
+  //       msgLogin.textContent = "Usuário ou senha inválidos (ou cadastre uma conta primeiro).";
+  //       msgLogin.className = "mensagem-erro";
+  //       msgLogin.style.display = "block";
+  //     }
+  //   });
+  // }
 
   // --- CADASTRO ---
   const formCadastro = document.getElementById("form-cadastro") || (window.location.pathname.includes("cadastro") ? document.querySelector("form") : null);
