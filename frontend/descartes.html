@@ -3,6 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Descarte Consciente DF</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <span>♻</span>
+        <div>
+            <h1>Descarte Consciente</h1>
+            <p>Distrito Federal</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="descartes.html">Descartes</a>
+        <a href="sobre.html">Sobre</a>
+    </nav>
+</header>
+
+<main class="container pagina-login">
+
+    <section class="login-card">
+        <div class="login-icone">♻</div>
+
+        <h2>Área administrativa</h2>
+        <p>Entre com suas credenciais para gerenciar os pontos.</p>
+
+        <form id="form-login">
+
+            <div class="campo">
+                <label for="login-usuario">Usuário</label>
+                <input type="text" id="login-usuario" name="usuario"
+                    placeholder="Digite seu usuário" required>
+            </div>
+
+            <div class="campo">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" name="senha"
+                    placeholder="Digite sua senha" required>
+            </div>
+
+            <div id="msg-login" class="mensagem-erro" style="display: none;"></div>
+
+            <button type="submit" class="botao-formulario">
+                Entrar
+            </button>
+
+        </form>
+
+        <a href="index.html" class="voltar">Voltar para o início</a>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <h3>Descarte Consciente DF</h3>
+    <p>Área restrita à administração do sistema.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descartes | Descarte Consciente DF</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <a href="index.html" class="logo">
+        <span>♻</span>
+        <div>
+            <h1>Descarte Consciente</h1>
+            <p>Distrito Federal</p>
+        </div>
+    </a>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastrar_ponto.html">Cadastrar ponto</a>
+        <a href="descartes.html">Descartes</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="login.html" class="somente-visitante">Área administrativa</a>
+        <button type="button" id="btn-logout" class="botao-secundario somente-logado" style="display: none;">Sair</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="sobre-intro">
+        <span class="etiqueta">Controle ambiental</span>
+        <h2>Registro de descartes</h2>
+        <p>
+            Acompanhe os registros e consulte o resumo
+            dos materiais descartados.
+        </p>
+    </section>
+
+    <section class="formulario-card">
+        <h2>Calculadora de descarte</h2>
+
+        <form id="form-descarte">
+
+            <div class="campo">
+                <label for="tipo-residuo">Tipo de material</label>
+                <select id="tipo-residuo" name="tipo" required>
+                    <option value="">Selecione</option>
+                    <option value="Pilhas e baterias">Pilhas e baterias</option>
+                    <option value="Celulares">Celulares</option>
+                    <option value="Computadores">Computadores</option>
+                    <option value="Eletrônicos">Eletrônicos</option>
+                    <option value="Cabos e carregadores">Cabos e carregadores</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="quantidade">Quantidade descartada (kg)</label>
+                <input type="number" id="quantidade" name="quantidade"
+                    min="0.01" step="0.01" placeholder="Ex: 2.5" required>
+            </div>
+
+            <div class="campo">
+                <label for="data-descarte">Data do descarte</label>
+                <input type="date" id="data-descarte" name="data" required>
+            </div>
+
+            <div id="mensagem-descarte" class="mensagem-erro" style="display: none;"></div>
+
+            <button type="submit" class="botao-formulario">
+                Registrar descarte
+            </button>
+
+        </form>
+    </section>
+
+    <section class="secao">
+        <div class="titulo-secao">
+            <h2>Histórico de descartes</h2>
+            <button type="button" id="btn-exportar-pdf" class="botao-secundario">
+                Gerar PDF
+            </button>
+        </div>
+
+        <div class="tabela-container">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Quantidade</th>
+                        <th>Unidade</th>
+                        <th>Data</th>
+                        <th class="somente-admin">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-descartes">
+                    <tr>
+                        <td colspan="5">Carregando registros...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="grafico-card">
+        <h2>Resumo dos descartes</h2>
+        <p>Total descartado: <strong id="total-descartado">0.00 kg</strong></p>
+        <div id="grafico-descartes">
+            <p>Carregando gráfico...</p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <h3>Descarte Consciente DF</h3>
+    <p>Projeto desenvolvido pela equipe SENAI-DF. (Kevin Liell, Gustavo Santos, Nathã Braga e Nycole)</p>
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/descartes.js"></script>
+<script src="js/pdf.js"></script>
+
+</body>
+</html> -->
+
+
+<!-- <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Descartes | Descarte Consciente DF</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -143,4 +352,4 @@
 <script src="js/pdf.js"></script>
 
 </body>
-</html>
+</html> -->
