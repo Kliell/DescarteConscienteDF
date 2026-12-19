@@ -1,20 +1,3 @@
-function obterUsuariosLocais() {
-  try {
-    return JSON.parse(localStorage.getItem("usuarios_locais") || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function salvarUsuarioLocal(usuario, senha) {
-  const lista = obterUsuariosLocais();
-  if (lista.some((u) => u.usuario === usuario)) {
-    throw new Error("Este nome de usuário já está cadastrado.");
-  }
-  lista.push({ usuario, senha });
-  localStorage.setItem("usuarios_locais", JSON.stringify(lista));
-}
-
 function obterUsuarioAtual() {
   const direto = localStorage.getItem("usuario_logado");
   if (direto) return direto;
@@ -235,16 +218,24 @@ document.addEventListener("DOMContentLoaded", () => {
   atualizarInterfaceAuth();
 
   // --- LOGIN ---
-  const formLogin = document.getElementById("form-login") || document.querySelector("form[action*='login']");
+  const formLogin =
+    document.getElementById("form-login") ||
+    document.querySelector("form[action*='login']");
   if (formLogin) {
     formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const inputUsuario = formLogin.querySelector("#usuario, #login-usuario, input[name='usuario'], input[type='text'], input[type='email']");
-      const inputSenha = formLogin.querySelector("#senha, #login-senha, input[name='senha'], input[type='password']");
+      const inputUsuario = formLogin.querySelector(
+        "#usuario, #login-usuario, input[name='usuario'], input[type='text'], input[type='email']"
+      );
+      const inputSenha = formLogin.querySelector(
+        "#senha, #login-senha, input[name='senha'], input[type='password']"
+      );
       const usuario = inputUsuario?.value.trim();
-      const senha = inputSenha?.value.trim();
-      const msgLogin = document.getElementById("msg-login") || formLogin.querySelector(".mensagem-erro, .alerta");
+      const senha = inputSenha?.value;
+      const msgLogin =
+        document.getElementById("msg-login") ||
+        formLogin.querySelector(".mensagem-erro, .alerta");
 
       if (!usuario || !senha) {
         if (msgLogin) {
@@ -286,20 +277,31 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- CADASTRO ---
-  const formCadastro = document.getElementById("form-cadastro") || (window.location.pathname.includes("cadastro") ? document.querySelector("form") : null);
+  const formCadastro =
+    document.getElementById("form-cadastro") ||
+    (window.location.pathname.includes("cadastro") ? document.querySelector("form") : null);
   if (formCadastro) {
     formCadastro.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const inputUsuario = formCadastro.querySelector("#usuario, #cadastro-usuario, #cad-usuario, #email, input[name='usuario'], input[type='text'], input[type='email']");
+      const inputUsuario = formCadastro.querySelector(
+        "#usuario, #cadastro-usuario, #cad-usuario, #email, input[name='usuario'], input[type='text'], input[type='email']"
+      );
       const senhasInputs = formCadastro.querySelectorAll("input[type='password']");
-      const inputSenha = formCadastro.querySelector("#senha, #cadastro-senha, #cad-senha, input[name='senha']") || senhasInputs[0];
-      const inputConfirmar = formCadastro.querySelector("#confirmar-senha, #confirma-senha, #cad-confirmar-senha, input[name='confirmar_senha']") || senhasInputs[1];
+      const inputSenha =
+        formCadastro.querySelector("#senha, #cadastro-senha, #cad-senha, input[name='senha']") ||
+        senhasInputs[0];
+      const inputConfirmar =
+        formCadastro.querySelector(
+          "#confirmar-senha, #confirma-senha, #cad-confirmar-senha, input[name='confirmar_senha']"
+        ) || senhasInputs[1];
 
       const usuario = inputUsuario?.value.trim();
-      const senha = inputSenha?.value.trim();
-      const confirmar = inputConfirmar?.value.trim();
-      const msgCadastro = document.getElementById("msg-cadastro") || formCadastro.querySelector(".mensagem-erro, .alerta");
+      const senha = inputSenha?.value;
+      const confirmar = inputConfirmar?.value;
+      const msgCadastro =
+        document.getElementById("msg-cadastro") ||
+        formCadastro.querySelector(".mensagem-erro, .alerta");
 
       if (!usuario || !senha) {
         if (msgCadastro) {
@@ -319,46 +321,28 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      let cadastrouNaApi = false;
-      const rotasCadastro = ["/usuarios", "/cadastro", "/auth/register", "/register"];
+      try {
+        await apiFetch("/usuarios", {
+          method: "POST",
+          body: JSON.stringify({ usuario, senha }),
+        });
 
-      for (const rota of rotasCadastro) {
-        try {
-          await apiFetch(rota, {
-            method: "POST",
-            body: JSON.stringify({ usuario, senha }),
-          });
-          cadastrouNaApi = true;
-          break;
-        } catch {
-          // Tenta a próxima rota ou cai no armazenamento local
+        if (msgCadastro) {
+          msgCadastro.textContent = "Conta criada com sucesso! Redirecionando para o login...";
+          msgCadastro.className = "mensagem-sucesso";
+          msgCadastro.style.display = "block";
+        }
+
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1200);
+      } catch (erro) {
+        if (msgCadastro) {
+          msgCadastro.textContent = erro.message || "Não foi possível criar a conta.";
+          msgCadastro.className = "mensagem-erro";
+          msgCadastro.style.display = "block";
         }
       }
-
-      if (!cadastrouNaApi) {
-        try {
-          salvarUsuarioLocal(usuario, senha);
-        } catch (erroLocal) {
-          if (msgCadastro) {
-            msgCadastro.textContent = erroLocal.message;
-            msgCadastro.className = "mensagem-erro";
-            msgCadastro.style.display = "block";
-          }
-          return;
-        }
-      }
-
-      if (msgCadastro) {
-        msgCadastro.textContent = cadastrouNaApi
-          ? "Conta criada com sucesso! Redirecionando para o login..."
-          : "Conta salva apenas localmente neste navegador (a API não possui cadastro de usuários). Redirecionando para o login...";
-        msgCadastro.className = "mensagem-sucesso";
-        msgCadastro.style.display = "block";
-      }
-
-      setTimeout(() => {
-        window.location.href = "login.html";
-      }, 1200);
     });
   }
 });

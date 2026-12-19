@@ -13,18 +13,13 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 load_dotenv()
 
-ADMIN_USER = os.getenv("ADMIN_USER", "").strip()
-ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "").strip()
-
 _SECRET_KEY_ENV = os.getenv("SECRET_KEY", "").strip()
 SECRET_KEY = _SECRET_KEY_ENV or secrets.token_hex(32)
 if not _SECRET_KEY_ENV:
     print(
         "[AVISO] SECRET_KEY não definida: gerando chave temporária. "
-        "Os logins serão invalidados a cada reinício. Defina SECRET_KEY no .env / Render."
+        "Defina SECRET_KEY nas variáveis de ambiente para manter tokens após reinícios."
     )
-if not ADMIN_USER or not ADMIN_PASSWORD:
-    print("[AVISO] ADMIN_USER/ADMIN_PASSWORD não definidos: POST /login responderá 503.")
 
 TOKEN_HORAS = int(os.getenv("TOKEN_HORAS", "8"))
 AUTH_OBRIGATORIA = os.getenv("AUTH_OBRIGATORIA", "true").strip().lower() == "true"
@@ -32,16 +27,25 @@ AUTH_OBRIGATORIA = os.getenv("AUTH_OBRIGATORIA", "true").strip().lower() == "tru
 _bearer = HTTPBearer(auto_error=False)
 
 
+def hash_senha(senha: str) -> str:
+    salt = secrets.token_hex(16)
+    derivado = hashlib.pbkdf2_hmac("sha256", senha.encode(), salt.encode(), 100_000).hex()
+    return f"{salt}${derivado}"
+
+
+def verificar_senha(senha: str, senha_hash: str) -> bool:
+    try:
+        salt, esperado = senha_hash.split("$", 1)
+        calculado = hashlib.pbkdf2_hmac(
+            "sha256", senha.encode(), salt.encode(), 100_000
+        ).hex()
+        return hmac.compare_digest(calculado, esperado)
+    except Exception:
+        return False
+
+
 def _assinar(corpo: str) -> str:
     return hmac.new(SECRET_KEY.encode(), corpo.encode(), hashlib.sha256).hexdigest()
-
-
-def credenciais_validas(usuario: str, senha: str) -> bool:
-    if not ADMIN_USER or not ADMIN_PASSWORD:
-        return False
-    ok_usuario = hmac.compare_digest(usuario.encode(), ADMIN_USER.encode())
-    ok_senha = hmac.compare_digest(senha.encode(), ADMIN_PASSWORD.encode())
-    return ok_usuario and ok_senha
 
 
 def criar_token(usuario: str) -> str:

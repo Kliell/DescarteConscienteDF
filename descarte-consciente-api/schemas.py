@@ -24,7 +24,7 @@ class RegiaoResponse(BaseModel):
 
 # ---------- Horário de Funcionamento ----------
 class HorarioFuncionamentoCreate(BaseModel):
-    dia_semana: int = Field(..., ge=0, le=6, examples=[0])  # 0 = Segunda ... 6 = Domingo
+    dia_semana: int = Field(..., ge=0, le=6, examples=[0])
     hora_abertura: Optional[time] = Field(None, examples=["08:00:00"])
     hora_fechamento: Optional[time] = Field(None, examples=["18:00:00"])
     ponto_id: int = Field(..., examples=[1])
@@ -95,9 +95,21 @@ class RegiaoComPontos(RegiaoResponse):
     pontos: List[PontoDescarteResponse] = []
 
 
-# ---------- Login (extra) ----------
+# ---------- Usuários & Login ----------
+class UsuarioCreate(BaseModel):
+    usuario: TextoObrigatorio = Field(..., max_length=80, examples=["kevin"])
+    senha: str = Field(..., min_length=4, max_length=100)
+
+
+class UsuarioResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    usuario: str
+
+
 class LoginRequest(BaseModel):
-    usuario: str = Field(..., min_length=1, max_length=50, examples=["admin"])
+    usuario: str = Field(..., min_length=1, max_length=80, examples=["kevin"])
     senha: str = Field(..., min_length=1, max_length=100)
 
 
@@ -107,7 +119,7 @@ class LoginResponse(BaseModel):
     expira_em_horas: int
 
 
-# ---------- Descartes / Estatísticas (extra: calculadora de descarte) ----------
+# ---------- Descartes / Estatísticas ----------
 class DescarteCreate(BaseModel):
     tipo: str = Field(..., min_length=1, max_length=50, examples=["pilhas"])
     quilos: float = Field(..., gt=0, le=100000, examples=[2.5])
