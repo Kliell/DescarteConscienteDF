@@ -65,15 +65,15 @@
 <script src="js/auth.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const usuario = typeof obterUsuarioAtual === "function"
-    ? obterUsuarioAtual()
-    : localStorage.getItem("usuario_logado");
   const token = localStorage.getItem("token");
-
-  if (!token && !usuario) {
+  if (!token) {
     window.location.href = "login.html";
     return;
   }
+
+  const usuario = typeof obterUsuarioAtual === "function"
+    ? obterUsuarioAtual()
+    : localStorage.getItem("usuario_logado");
 
   const elInfo = document.getElementById("info-usuario");
   if (elInfo) {
@@ -92,4 +92,3 @@ document.addEventListener("DOMContentLoaded", () => {
 
 </body>
 </html>
-

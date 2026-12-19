@@ -9,31 +9,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     try {
       const stats = await apiFetch("/estatisticas");
-      const totalKg = Number(stats?.total_kg || 0);
-      const porTipo = stats?.por_tipo || {};
+      const totalKg = Number(stats?.total_quilos ?? stats?.total_kg ?? 0);
 
       if (totalGeralEl) {
         totalGeralEl.textContent = `${totalKg.toFixed(2)} kg`;
       }
 
       if (graficoContainer) {
-        const entradas = Object.entries(porTipo);
+        let entradas = [];
+        if (Array.isArray(stats?.por_tipo)) {
+          entradas = stats.por_tipo.map((item) => [item.tipo, Number(item.quilos || 0)]);
+        } else if (stats?.por_tipo && typeof stats.por_tipo === "object") {
+          entradas = Object.entries(stats.por_tipo).map(([tipo, kg]) => [tipo, Number(kg || 0)]);
+        }
+
         if (entradas.length === 0) {
           graficoContainer.innerHTML = "<p>Nenhum descarte registrado ainda.</p>";
           return;
         }
 
-        const maiorValor = Math.max(...entradas.map(([, kg]) => Number(kg)), 1);
+        const maiorValor = Math.max(...entradas.map(([, kg]) => kg), 1);
         graficoContainer.innerHTML = "";
 
         entradas.forEach(([tipo, kg]) => {
-          const percentual = Math.round((Number(kg) / maiorValor) * 100);
+          const percentual = Math.round((kg / maiorValor) * 100);
           const linha = document.createElement("div");
           linha.className = "barra-item";
           linha.innerHTML = `
             <div class="barra-label">
               <span>${tipo}</span>
-              <strong>${Number(kg).toFixed(2)} kg</strong>
+              <strong>${kg.toFixed(2)} kg</strong>
             </div>
             <div class="barra-fundo">
               <div class="barra-preenchimento" style="width: ${percentual}%"></div>

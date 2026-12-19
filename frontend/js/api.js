@@ -6,7 +6,6 @@ function obterSessao() {
       if (parsed?.token) return parsed;
     }
   } catch {
-    // ignora JSON inválido
   }
 
   const tokenDireto = localStorage.getItem("token");
@@ -15,6 +14,12 @@ function obterSessao() {
     return { token: tokenDireto, usuario: usuarioDireto };
   }
   return null;
+}
+
+function limparSessao() {
+  localStorage.removeItem(CONFIG.STORAGE_TOKEN_KEY);
+  localStorage.removeItem("token");
+  localStorage.removeItem("usuario_logado");
 }
 
 async function apiFetch(endpoint, options = {}) {
@@ -43,6 +48,7 @@ async function apiFetch(endpoint, options = {}) {
 
   if (!response.ok) {
     if (response.status === 401) {
+      limparSessao();
       alert("Acesso negado: faça login para realizar esta ação.");
     }
     const detalhe =
