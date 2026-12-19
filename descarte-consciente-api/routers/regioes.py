@@ -11,6 +11,7 @@ from schemas import (
     RegiaoResponse,
     RegiaoUpdate,
 )
+from seguranca import proteger_escrita
 
 router = APIRouter()
 
@@ -51,6 +52,7 @@ def listar_pontos_da_regiao(regiao_id: int, db: Session = Depends(get_db)):
     response_model=RegiaoResponse,
     status_code=status.HTTP_201_CREATED,
     tags=["Regiões"],
+    dependencies=[Depends(proteger_escrita)],
 )
 def criar_regiao(dados: RegiaoCreate, db: Session = Depends(get_db)):
     existente = db.query(Regiao).filter(Regiao.nome == dados.nome).first()
@@ -67,7 +69,12 @@ def criar_regiao(dados: RegiaoCreate, db: Session = Depends(get_db)):
     return regiao
 
 
-@router.put("/regioes/{regiao_id}", response_model=RegiaoResponse, tags=["Regiões"])
+@router.put(
+    "/regioes/{regiao_id}",
+    response_model=RegiaoResponse,
+    tags=["Regiões"],
+    dependencies=[Depends(proteger_escrita)],
+)
 def editar_regiao(
     regiao_id: int, dados: RegiaoUpdate, db: Session = Depends(get_db)
 ):
@@ -100,6 +107,7 @@ def editar_regiao(
     "/regioes/{regiao_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     tags=["Regiões"],
+    dependencies=[Depends(proteger_escrita)],
 )
 def excluir_regiao(regiao_id: int, db: Session = Depends(get_db)):
     regiao = db.query(Regiao).filter(Regiao.id == regiao_id).first()

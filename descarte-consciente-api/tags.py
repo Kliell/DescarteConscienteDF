@@ -8,23 +8,23 @@ API para gerenciar os **pontos de descarte** de lixo eletrônico no Distrito Fed
 de cada um desses pontos. Também registra os **descartes** feitos pela empresa e gera **estatísticas**.
 
 ## Regras de negócio
-* Nome da região é único e obrigatório.
-* Nome do ponto de descarte é único e obrigatório.
-* Endereço do ponto de descarte é único e obrigatório.
-* Todo ponto informa os **tipos aceitos** (ex.: "pilhas, baterias, celulares") e a **fonte** da informação.
-* Todo ponto de descarte pertence a uma região existente (FK `regiao_id`).
-* Cada horário de funcionamento pertence a um ponto de descarte existente (FK `ponto_id`).
-* Dia da semana deve estar entre **0 e 6** (0 = Segunda a 6 = Domingo).
-* Ao excluir um ponto de descarte, seus horários de funcionamento também são removidos.
-* Uma região que ainda possui pontos não pode ser excluída.
-* Descarte: `quilos` deve ser maior que zero; se a data não for enviada, usa-se a data de hoje.
+- Nome da região é único e obrigatório.
+- Nome do ponto de descarte é único e obrigatório.
+- Endereço do ponto de descarte é único e obrigatório.
+- Todo ponto informa os **tipos aceitos** (ex.: "pilhas, baterias, celulares") e a **fonte** da informação.
+- Todo ponto de descarte pertence a uma região existente (FK `regiao_id`).
+- Cada horário de funcionamento pertence a um ponto de descarte existente (FK `ponto_id`).
+- Dia da semana deve estar entre **0 e 6** (0 = Segunda a 6 = Domingo).
+- Ao excluir um ponto de descarte, seus horários de funcionamento também são removidos.
+- Uma região que ainda possui pontos não pode ser excluída.
+- Descarte: `quilos` deve ser maior que zero; se a data não for enviada, usa-se a data de hoje.
 
 ## Login (extra)
 `POST /login` devolve um token. Se `AUTH_OBRIGATORIA=true` no `.env`, cadastrar, editar e excluir
 exigem o cabeçalho `Authorization: Bearer <token>` (use o botão **Authorize** aqui no Swagger).
 """
 
-VERSION = "1.1.0"
+VERSION = "1.4.0"
 
 TAGS_METADATA = [
     {
@@ -56,4 +56,3 @@ TAGS_METADATA = [
         "description": "Verificação de status da API.",
     },
 ]
-

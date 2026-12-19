@@ -14,7 +14,6 @@ if DATABASE_URL.startswith("sqlite"):
 
 engine = create_engine(DATABASE_URL, connect_args=connect_args)
 
-# SQLite não valida chaves estrangeiras por padrão: ativamos aqui.
 if DATABASE_URL.startswith("sqlite"):
 
     @event.listens_for(engine, "connect")
